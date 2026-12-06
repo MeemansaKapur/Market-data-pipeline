@@ -8,3 +8,4 @@ __pycache__/
 # personal notes, kept local
 01_Market_Data_Pipeline.md
 PROJECT_CONTEXT.md
+.DS_Store
