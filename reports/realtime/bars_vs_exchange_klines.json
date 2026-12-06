@@ -1,0 +1,54 @@
+{
+ "per_symbol": {
+  "BNBUSDT": {
+   "minutes": 58,
+   "minutes_missing_in_ours": 0,
+   "ohlc_match": 58,
+   "volume_match": 58,
+   "trade_count_match": 58
+  },
+  "BTCUSDT": {
+   "minutes": 59,
+   "minutes_missing_in_ours": 0,
+   "ohlc_match": 59,
+   "volume_match": 59,
+   "trade_count_match": 59
+  },
+  "DOGEUSDT": {
+   "minutes": 58,
+   "minutes_missing_in_ours": 0,
+   "ohlc_match": 58,
+   "volume_match": 58,
+   "trade_count_match": 58
+  },
+  "ETHUSDT": {
+   "minutes": 59,
+   "minutes_missing_in_ours": 0,
+   "ohlc_match": 59,
+   "volume_match": 59,
+   "trade_count_match": 59
+  },
+  "SOLUSDT": {
+   "minutes": 58,
+   "minutes_missing_in_ours": 0,
+   "ohlc_match": 58,
+   "volume_match": 58,
+   "trade_count_match": 58
+  },
+  "XRPUSDT": {
+   "minutes": 58,
+   "minutes_missing_in_ours": 0,
+   "ohlc_match": 58,
+   "volume_match": 58,
+   "trade_count_match": 58
+  }
+ },
+ "total": {
+  "minutes": 350,
+  "minutes_missing_in_ours": 0,
+  "ohlc_match": 350,
+  "volume_match": 350,
+  "trade_count_match": 350
+ },
+ "mismatch_examples": []
+}

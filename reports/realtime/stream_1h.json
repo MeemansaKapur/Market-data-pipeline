@@ -1,0 +1,70 @@
+{
+  "elapsed_s": 3609.6,
+  "messages": 269900,
+  "trades": 269900,
+  "avg_msgs_per_s": 74.8,
+  "peak_msgs_per_s": 2037,
+  "dropped_queue_full": 0,
+  "max_queue_depth": 892,
+  "reconnects": 0,
+  "disconnect_gaps_s": [],
+  "rows_written": 269900,
+  "bars_written": 362,
+  "files_written": 437,
+  "late_trades": 0,
+  "duplicates": 0,
+  "out_of_order": 0,
+  "id_gaps": [],
+  "time_gaps_count": 0,
+  "time_gaps_max_s": 0,
+  "completeness": {
+    "BTCUSDT": {
+      "received": 130133,
+      "expected_by_id": 130133,
+      "missing": 0
+    },
+    "ETHUSDT": {
+      "received": 66981,
+      "expected_by_id": 66981,
+      "missing": 0
+    },
+    "BNBUSDT": {
+      "received": 20006,
+      "expected_by_id": 20006,
+      "missing": 0
+    },
+    "SOLUSDT": {
+      "received": 19648,
+      "expected_by_id": 19648,
+      "missing": 0
+    },
+    "DOGEUSDT": {
+      "received": 14389,
+      "expected_by_id": 14389,
+      "missing": 0
+    },
+    "XRPUSDT": {
+      "received": 18743,
+      "expected_by_id": 18743,
+      "missing": 0
+    }
+  },
+  "lag": {
+    "n": 269900,
+    "p50_ms": 43.220001220703125,
+    "p90_ms": 117.23430099487307,
+    "p99_ms": 246.84208526611337,
+    "p999_ms": 334.24281585693404,
+    "max_ms": 483.718994140625,
+    "min_ms": 26.333999633789062
+  },
+  "started_utc": "2026-12-06T19:34:57.982885+00:00",
+  "symbols": [
+    "btcusdt",
+    "ethusdt",
+    "solusdt",
+    "bnbusdt",
+    "xrpusdt",
+    "dogeusdt"
+  ]
+}

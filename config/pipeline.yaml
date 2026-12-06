@@ -1,0 +1,70 @@
+# All paths are relative to the project root unless absolute.
+paths:
+  data_root: data
+  reports: reports
+
+sources:
+  nse_bhavcopy:
+    # UDiFF common bhavcopy (format introduced by NSE in July 2024). Checked by hand against a real file.
+    url_template: "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_{yyyymmdd}_F_0000.csv.zip"
+  nse_full_bhavdata:
+    # Independent NSE product (security-wise full bhavdata), used only for reconciliation.
+    url_template: "https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_{ddmmyyyy}.csv"
+  nse_pr_bundle:
+    # Daily 'PR' bundle; its bcDDMMYYYY.csv is NSE's corporate-action (book closure / ex-date) list.
+    url_template: "https://nsearchives.nseindia.com/archives/equities/bhavcopy/pr/PR{ddmmyy}.zip"
+  http:
+    user_agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+    timeout_s: 30
+    request_delay_s: 1.0        # politeness delay between network requests
+    max_attempts: 3             # transient errors only (network, 5xx, 429)
+    backoff_s: [2, 8, 30]
+
+calendar:
+  holidays_file: config/holidays.yaml
+
+universe:
+  # Series treated as normal equities for price rules (tick grid, jumps, staleness).
+  equity_series: [EQ, BE, BZ, SM, ST]
+
+validation:
+  # NSE price-band tick sizes for equities. Upper bound exclusive. Tuned against the 1-year backfill (see README).
+  tick_bands:
+    - {below: 250,      tick: 0.01}
+    - {below: 1000,     tick: 0.05}
+    - {below: 5000,     tick: 0.10}
+    - {below: 10000,    tick: 0.50}
+    - {below: 20000,    tick: 1.00}
+    - {below: .inf,     tick: 5.00}
+  # Measured on the backfill: the SME platform (SM, ST) uses a flat Rs 0.05 tick at every price (100% on grid);
+  # the price-band schedule above applies to the main board only.
+  tick_by_series: {SM: 0.05, ST: 0.05}
+  tick_price_fields: [open, high, low, close, last]
+  price_jump:
+    k: 6.0                  # flag if |log return| > k * rolling vol ...
+    abs_floor: 0.20         # ... and > 20% (avoids flagging normal moves in very quiet names)
+    window: 20
+    min_history: 10
+    exclude_isin_types: ["20"]   # ISIN chars 8-9 = security type; 20 = rights entitlements (volatile by design)
+  stale_price:
+    days: 5                 # close unchanged (in ticks) for N consecutive days while volume > 0
+    exclude_etfs: true      # liquid/overnight ETFs (ISIN INF...) are priced flat by design
+  row_count_drift:
+    window: 20
+    max_pct: 0.10
+  missing_vs_prev_day:
+    min_prior_sessions: 5   # only alert for symbols that traded in each of the previous N sessions
+    max_listed: 50          # symbols listed in the report
+
+corporate_actions:
+  # Official source: NSE PR bundle bc*.csv. Manual rows (same symbol + ex_date) override it.
+  manual_file: config/corporate_actions_manual.csv
+
+realtime:
+  ws_url: "wss://stream.binance.com:9443/stream"
+  symbols: [btcusdt, ethusdt, solusdt, bnbusdt, xrpusdt, dogeusdt]
+  flush_every_s: 10
+  flush_every_n: 5000
+  queue_max: 100000
+  gap_alert_s: 30           # no trade on a symbol for this long -> time-gap event
+  bar_lateness_s: 2         # close a 1-minute bar this long after the minute ends

@@ -1,0 +1,42 @@
+{
+ "storage": {
+  "partitions": 251,
+  "raw_source_zip_mb": 48.6,
+  "raw_source_csv_unzipped_mb": 149.4,
+  "clean_csv_mb": 114.8,
+  "clean_parquet_zstd_mb": 68.2,
+  "csv_to_parquet_ratio": 1.7,
+  "monthly_compacted_parquet_mb": 33.2,
+  "csv_to_monthly_parquet_ratio": 3.5
+ },
+ "query_1y_all_eq_closes": {
+  "rows": 627830,
+  "matrix_shape": [
+   251,
+   3041
+  ],
+  "pandas_parse_251_raw_nse_zips_s": 0.461,
+  "pandas_read_251_csvs_s": 0.215,
+  "pandas_read_parquet_s": 0.038,
+  "duckdb_parquet_long_s": 0.052,
+  "duckdb_parquet_to_matrix_s": 0.091,
+  "speedup_csv_pandas_vs_duckdb_matrix": 2.4,
+  "speedup_raw_zips_vs_duckdb_matrix": 5.0
+ },
+ "partition_pruning": {
+  "one_month_all_symbols_s": 0.0173,
+  "one_year_all_symbols_s": 0.1117,
+  "one_symbol_one_year_s": 0.0297,
+  "one_symbol_rows": 251,
+  "explain_files_line": "Total Files Read: 20"
+ },
+ "backfill_from_raw": {
+  "days": 251,
+  "rows": 866545,
+  "total_s": 42.5,
+  "median_day_s": 0.163,
+  "p95_day_s": 0.215,
+  "rerun_days_processed": 0,
+  "rerun_s": 0.006
+ }
+}

@@ -1,0 +1,10 @@
+.venv/
+data/
+logs/
+__pycache__/
+*.egg-info/
+.coverage
+
+# personal notes, kept local
+01_Market_Data_Pipeline.md
+PROJECT_CONTEXT.md
